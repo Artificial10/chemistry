@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSM-140 | Environmental Science & Green Chemistry — Complete Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f0d;
+    --surface: #111a14;
+    --surface2: #162019;
+    --border: #1e3024;
+    --accent: #3ddc84;
+    --accent2: #7fffd4;
+    --accent3: #a8e6cf;
+    --text: #e8f5e9;
+    --text-dim: #8aab90;
+    --text-muted: #4a6b50;
+    --yellow: #f9e55a;
+    --red: #ff6b6b;
+    --blue: #64d8f0;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a1a0e 0%, #0d2318 50%, #091a10 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(61,220,132,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(61,220,132,0.1);
+    border: 1px solid rgba(61,220,132,0.3);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.2rem;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e8f5e9, #3ddc84);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-top: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .meta-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 0.4rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .meta-chip span { color: var(--accent); }
+
+  /* PAPER TABS */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text-dim); background: rgba(61,220,132,0.03); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: rgba(61,220,132,0.05);
+  }
+  .tab-label-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 0.2rem;
+  }
+  .tab-btn.active .tab-label-year { color: var(--accent2); opacity: 0.7; }
+
+  /* PAPER CONTENT */
+  .paper-section { display: none; padding: 2rem 1rem; max-width: 960px; margin: 0 auto; }
+  .paper-section.active { display: block; }
+
+  /* QUESTION BLOCK */
+  .question-group {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .q-group-header {
+    background: linear-gradient(90deg, var(--surface2), var(--surface));
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .q-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 2.5rem;
+  }
+  .q-title { font-weight: 500; color: var(--text); font-size: 0.95rem; }
+  .q-unit {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    background: rgba(61,220,132,0.1);
+    border: 1px solid rgba(61,220,132,0.2);
+    color: var(--accent);
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+  }
+
+  .sub-question {
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-question:last-child { border-bottom: none; }
+
+  .sq-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .sq-header:hover { background: rgba(61,220,132,0.03); }
+  .sq-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--accent2);
+    background: rgba(127,255,212,0.08);
+    border: 1px solid rgba(127,255,212,0.2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    min-width: 2rem;
+    text-align: center;
+    margin-top: 0.15rem;
+  }
+  .sq-question { flex: 1; font-size: 0.92rem; color: var(--text-dim); line-height: 1.5; }
+  .sq-toggle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    transition: transform 0.3s;
+    min-width: 1.2rem;
+    text-align: center;
+    margin-top: 0.1rem;
+  }
+  .sub-question.open .sq-toggle { transform: rotate(90deg); color: var(--accent); }
+  .sub-question.open .sq-header { background: rgba(61,220,132,0.04); }
+
+  .sq-answer {
+    display: none;
+    padding: 0 1.5rem 1.5rem 3.5rem;
+  }
+  .sub-question.open .sq-answer { display: block; }
+
+  .answer-box {
+    background: rgba(10,15,13,0.6);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .answer-box h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    margin-top: 1rem;
+  }
+  .answer-box h4:first-child { margin-top: 0; }
+  .answer-box p { color: var(--text-dim); margin-bottom: 0.8rem; }
+  .answer-box ul, .answer-box ol {
+    color: var(--text-dim);
+    padding-left: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .answer-box li { margin-bottom: 0.35rem; }
+  .answer-box strong { color: var(--text); font-weight: 600; }
+  .answer-box em { color: var(--accent2); font-style: normal; font-weight: 500; }
+  .answer-box .formula {
+    font-family: 'DM Mono', monospace;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 0.8rem 1rem;
+    border-radius: 0.4rem;
+    margin: 0.6rem 0;
+    color: var(--yellow);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .answer-box .principle {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(30,48,36,0.5);
+  }
+  .answer-box .principle:last-child { border-bottom: none; }
+  .answer-box .p-num {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-width: 1.8rem;
+    margin-top: 0.15rem;
+  }
+  .answer-box .p-text { color: var(--text-dim); font-size: 0.87rem; }
+  .answer-box .p-text strong { color: var(--accent2); }
+  .highlight-box {
+    background: rgba(61,220,132,0.06);
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    border-radius: 0 0.4rem 0.4rem 0;
+    margin: 0.8rem 0;
+    color: var(--text-dim);
+    font-size: 0.87rem;
+  }
+  .table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    padding: 0.5rem 0.8rem;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+  td {
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: rgba(22,32,25,0.4); }
+
+  /* MARKS TAG */
+  .marks-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    background: rgba(249,229,90,0.1);
+    border: 1px solid rgba(249,229,90,0.25);
+    color: var(--yellow);
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.25rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); opacity: 0.5; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .sq-answer { padding-left: 1.5rem; }
+    .answer-box { padding: 1rem; }
+    header { padding: 2rem 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">BSM-140 / BSM-190</div>
+  <h1>Environmental Science<br>&amp; Green Chemistry</h1>
+  <p>Complete Solutions — All Three Major Examination Papers</p>
+  <div class="header-meta">
+    <div class="meta-chip">B.Tech Year I &nbsp;<span>|</span>&nbsp; Max 50 Marks</div>
+    <div class="meta-chip">Papers: <span>2025-26 · 2024-25 Sem II · 2024-25 Sem I</span></div>
+    <div class="meta-chip">Click any question to <span>expand solution</span></div>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showPaper(0)">
+    Paper 1 — 2025-26
+    <span class="tab-label-year">Semester I · BSM-140</span>
+  </button>
+  <button class="tab-btn" onclick="showPaper(1)">
+    Paper 2 — 2024-25 (Sem II)
+    <span class="tab-label-year">BSM-190</span>
+  </button>
+  <button class="tab-btn" onclick="showPaper(2)">
+    Paper 3 — 2024-25 (Sem I)
+    <span class="tab-label-year">BSM-140</span>
+  </button>
+</nav>
+
+<!-- ═══════════════════ PAPER 1: 2025-26 ═══════════════════ -->
+<section class="paper-section active" id="paper0">
+
+  <!-- Q1 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q1</span>
+      <span class="q-title">Attempt any Five parts of the following</span>
+      <span class="q-unit">Unit 1 &amp; 2</span>
+    </div>
+
+    <!-- Q1a -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Define Ionization Potential and Electronegativity. Describe their trends across a period in the periodic table. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Ionization Potential (IP)</h4>
+        <p><strong>Definition:</strong> The minimum energy required to remove the outermost electron from a neutral gaseous atom in its ground state is called Ionization Potential (or Ionization Energy).</p>
+        <div class="formula">M(g)  →  M⁺(g)  +  e⁻  ;  ΔH = +IP (always endothermic)</div>
+        <h4>Electronegativity</h4>
+        <p><strong>Definition:</strong> Electronegativity is the relative tendency of a bonded atom to attract the shared pair of electrons towards itself. (Pauling scale: F = 4.0)</p>
+        <h4>Trends Across a Period (Left → Right)</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Trend</th><th>Reason</th></tr>
+          <tr><td>Ionization Potential</td><td>Generally increases</td><td>Nuclear charge increases, atomic radius decreases → stronger nuclear pull on electrons</td></tr>
+          <tr><td>Electronegativity</td><td>Increases</td><td>More protons attract bonding electrons more strongly; smaller atomic size</td></tr>
+        </table></div>
+        <div class="highlight-box">Exception: IP of N > O (half-filled 2p³ is extra stable) and IP of Be > B (2s² fully filled).</div>
+      </div></div>
+    </div>
+
+    <!-- Q1b -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Draw the Molecular Orbital diagram for NO molecule. Also discuss the bond order of NO⁺ molecule. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Molecular Orbital Configuration of NO (15 electrons)</h4>
+        <div class="formula">σ1s² σ*1s² σ2s² σ*2s² σ2p² π2p⁴ π*2p¹</div>
+        <h4>Bond Order of NO</h4>
+        <div class="formula">Bond Order = (Bonding e⁻ − Antibonding e⁻) / 2
+= (10 − 5) / 2 = 2.5</div>
+        <p>NO has a bond order of <strong>2.5</strong>. The single electron in π*2p makes NO paramagnetic.</p>
+        <h4>Bond Order of NO⁺</h4>
+        <p>NO⁺ is formed by removing 1 electron from NO. The electron is removed from the antibonding π*2p orbital.</p>
+        <div class="formula">Configuration: σ1s² σ*1s² σ2s² σ*2s² σ2p² π2p⁴ π*2p⁰
+Bond Order = (10 − 4) / 2 = <strong>3.0</strong></div>
+        <div class="highlight-box">NO⁺ has a bond order of 3 (triple bond), making it stronger and shorter than NO. NO⁺ is isoelectronic with N₂.</div>
+      </div></div>
+    </div>
+
+    <!-- Q1c -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">What is nucleophilic substitution reaction? Explain the mechanism of S<sub>N</sub>1 reaction. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Nucleophilic Substitution Reaction</h4>
+        <p>A reaction in which a <strong>nucleophile</strong> (electron-rich species) attacks an electrophilic carbon and replaces a leaving group is called nucleophilic substitution.</p>
+        <h4>S<sub>N</sub>1 Mechanism (Unimolecular Nucleophilic Substitution)</h4>
+        <p><strong>Step 1 — Slow (Rate-determining):</strong> Ionization of substrate to form carbocation.</p>
+        <div class="formula">R-X  →  R⁺  +  X⁻   (slow, unimolecular)</div>
+        <p><strong>Step 2 — Fast:</strong> Nucleophile attacks the planar carbocation from both sides.</p>
+        <div class="formula">R⁺  +  Nu⁻  →  R-Nu   (fast)</div>
+        <p><strong>Key features:</strong></p>
+        <ul>
+          <li>Rate = k[RX] — depends only on substrate concentration</li>
+          <li>Proceeds via <strong>planar carbocation</strong> intermediate</li>
+          <li>Leads to <strong>racemization</strong> (50% inversion + 50% retention)</li>
+          <li>Favored by <strong>tertiary</strong> substrates (3° &gt; 2° &gt; 1°)</li>
+          <li>Favored by polar protic solvents (e.g., water, ethanol)</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- Q1d -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">d</span>
+        <span class="sq-question">Explain the mechanism of Hofmann rearrangement. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Hofmann Rearrangement (Hofmann Degradation)</h4>
+        <p>An amide reacts with bromine in alkaline solution to give a <strong>primary amine with one less carbon atom</strong>.</p>
+        <div class="formula">RCONH₂  +  Br₂  +  4NaOH  →  RNH₂  +  2NaBr  +  Na₂CO₃  +  2H₂O</div>
+        <h4>Mechanism Steps</h4>
+        <ol>
+          <li><strong>N-Bromination:</strong> Br₂ in NaOH brominates the amide nitrogen → N-bromoamide (RCONHB)</li>
+          <li><strong>Deprotonation:</strong> NaOH removes the N-H proton → anion [RCONB]⁻</li>
+          <li><strong>Migration (1,2-shift):</strong> R group migrates from C to N simultaneously as Br⁻ leaves → <strong>isocyanate (RN=C=O)</strong> [key rearrangement step]</li>
+          <li><strong>Hydrolysis:</strong> Isocyanate reacts with NaOH/H₂O → carbamic acid → decomposes to amine + CO₂</li>
+        </ol>
+        <div class="highlight-box">Key point: The migrating group R retains its configuration (stereospecific migration). Product amine has one fewer carbon than the starting amide.</div>
+      </div></div>
+    </div>
+
+    <!-- Q1e -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">e</span>
+        <span class="sq-question">Calculate the pH and [H⁺] and [OH⁻] concentrations of a 3.2×10⁻³ M solution of Ba(OH)₂ in water at 25°C. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Step 1: Dissociation of Ba(OH)₂</h4>
+        <p>Ba(OH)₂ is a strong base and completely dissociates:</p>
+        <div class="formula">Ba(OH)₂  →  Ba²⁺  +  2OH⁻</div>
+        <p>Each mole of Ba(OH)₂ gives 2 moles of OH⁻.</p>
+        <h4>Step 2: [OH⁻]</h4>
+        <div class="formula">[OH⁻] = 2 × 3.2×10⁻³ = 6.4×10⁻³ M</div>
+        <h4>Step 3: pOH</h4>
+        <div class="formula">pOH = −log[OH⁻] = −log(6.4×10⁻³)
+     = −(log 6.4 + log 10⁻³)
+     = −(0.806 − 3) = 2.194 ≈ 2.19</div>
+        <h4>Step 4: pH</h4>
+        <div class="formula">pH = 14 − pOH = 14 − 2.19 = <strong>11.81</strong></div>
+        <h4>Step 5: [H⁺]</h4>
+        <div class="formula">[H⁺] = Kw / [OH⁻] = 1×10⁻¹⁴ / 6.4×10⁻³ = 1.56×10⁻¹² M</div>
+        <div class="highlight-box"><strong>Answers:</strong> pH = 11.81 &nbsp;|&nbsp; [H⁺] = 1.56×10⁻¹² M &nbsp;|&nbsp; [OH⁻] = 6.4×10⁻³ M</div>
+      </div></div>
+    </div>
+
+    <!-- Q1f -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">f</span>
+        <span class="sq-question">Explain the phenomenon of temperature inversion in the atmospheric layers. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Normal Atmospheric Temperature Profile</h4>
+        <p>Under normal conditions, temperature decreases with increasing altitude in the troposphere at ~6.5°C per km (lapse rate).</p>
+        <h4>Temperature Inversion</h4>
+        <p><strong>Definition:</strong> Temperature inversion is a meteorological phenomenon in which a layer of warm air overlies a layer of cooler air — the reverse of normal conditions.</p>
+        <h4>Types</h4>
+        <ul>
+          <li><strong>Radiation Inversion:</strong> On clear nights, the ground loses heat rapidly by radiation → surface air cools faster than upper air.</li>
+          <li><strong>Subsidence Inversion:</strong> Descending (subsiding) air compresses and warms, creating a warm layer aloft.</li>
+          <li><strong>Frontal Inversion:</strong> Occurs at weather fronts where warm air overrides cold air.</li>
+        </ul>
+        <h4>Environmental Effects</h4>
+        <ul>
+          <li>Traps pollutants, smoke, and dust near the ground → <strong>smog formation</strong></li>
+          <li>Prevents vertical mixing and dispersion of air pollutants</li>
+          <li>Worsens air quality episodes in cities (photochemical smog)</li>
+          <li>Can cause temperature to increase by 10–15°C within the inversion layer</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <!-- Q1g -->
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">g</span>
+        <span class="sq-question">Write a short note on Acid rain and its harmful effects on environment and human health. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Acid Rain</h4>
+        <p>Acid rain refers to precipitation (rain, snow, fog) with pH below <strong>5.6</strong> (normal rain pH ≈ 5.6 due to dissolved CO₂).</p>
+        <h4>Formation</h4>
+        <div class="formula">SO₂ + H₂O → H₂SO₃ (Sulfurous acid)
+2SO₂ + O₂ → 2SO₃
+SO₃ + H₂O → H₂SO₄ (Sulfuric acid)
+
+NOₓ + H₂O → HNO₃ (Nitric acid)</div>
+        <h4>Sources</h4>
+        <p>Burning of fossil fuels, vehicular emissions, industrial processes release SO₂ and NOₓ.</p>
+        <h4>Harmful Effects</h4>
+        <ul>
+          <li><strong>On Aquatic ecosystems:</strong> Acidifies lakes/rivers, kills fish and aquatic life (pH &lt;5 is lethal)</li>
+          <li><strong>On Soil:</strong> Leaches nutrients (Ca²⁺, Mg²⁺), releases toxic Al³⁺, damages root systems</li>
+          <li><strong>On Forests:</strong> Leaf damage, reduced photosynthesis, "forest dieback"</li>
+          <li><strong>On Buildings:</strong> Corrodes metals, erodes limestone/marble (cultural heritage)</li>
+          <li><strong>On Human Health:</strong> Respiratory irritation, aggravates asthma, heavy metals leach into drinking water</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q2</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain any three: Absorbance, Transmittance, Beer-Lambert Law, Chromophore, Auxochrome. Also discuss electronic transitions when a molecule absorbs UV radiation. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Absorbance (A)</h4>
+        <p>The measure of how much light is absorbed by a sample. It is defined as: <strong>A = log(I₀/I)</strong>, where I₀ is incident intensity and I is transmitted intensity. Dimensionless quantity.</p>
+        <h4>Transmittance (T)</h4>
+        <p>The fraction of incident light that passes through the sample: <strong>T = I/I₀</strong>. Percentage transmittance = T × 100. Relationship: A = −log T.</p>
+        <h4>Beer-Lambert Law</h4>
+        <p>States that absorbance is directly proportional to the concentration of the absorbing species and the path length:</p>
+        <div class="formula">A = ε · c · l
+
+where:
+  ε = molar absorptivity (L·mol⁻¹·cm⁻¹)
+  c = molar concentration (mol/L)
+  l = path length of light through solution (cm)</div>
+        <p>This law is the basis of quantitative UV-Vis spectroscopy. It is valid at dilute concentrations and monochromatic light.</p>
+        <h4>Chromophore</h4>
+        <p>A group or bond in a molecule responsible for its absorption of UV/Visible radiation. Examples: C=C (alkene), C=O (carbonyl), N=N (azo), NO₂, C=S.</p>
+        <h4>Auxochrome</h4>
+        <p>A group that itself does not absorb UV/Vis but, when attached to a chromophore, intensifies absorption and shifts it to longer wavelengths (bathochromic shift). Examples: −OH, −NH₂, −OR, −NR₂ (electron-donating groups).</p>
+        <h4>Electronic Transitions in UV-Visible Spectroscopy</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Transition</th><th>λ (nm)</th><th>Description</th></tr>
+          <tr><td>σ → σ*</td><td>&lt;150</td><td>C-H, C-C bonds. Requires high energy (vacuum UV)</td></tr>
+          <tr><td>n → σ*</td><td>150–250</td><td>Lone pair to antibonding σ*. Saturated heteroatoms (O, N, S)</td></tr>
+          <tr><td>π → π*</td><td>160–250</td><td>Unsaturated systems (C=C, C=O). Strong absorption (ε ~10⁴)</td></tr>
+          <tr><td>n → π*</td><td>250–380</td><td>Lone pair to π*. Carbonyl compounds, weak but characteristic. ε ~10–100</td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Write the principle of IR spectroscopy. Explain factors affecting vibrational frequencies. Calculate fundamental modes for H₂O, N₂O, and CO₂. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Principle of IR Spectroscopy</h4>
+        <p>When infrared radiation passes through a molecule, the molecule absorbs radiation at specific frequencies that match its natural <strong>vibrational frequencies</strong>. For absorption to occur, the vibration must cause a <strong>change in dipole moment</strong>. The absorbed IR radiation excites bonds from the vibrational ground state to excited states.</p>
+        <div class="formula">Frequency of vibration: ν = (1/2π) √(k/μ)
+
+where: k = force constant (bond stiffness)
+       μ = reduced mass = m₁m₂/(m₁+m₂)</div>
+        <h4>Factors Affecting Vibrational Frequency</h4>
+        <ul>
+          <li><strong>Bond Strength (k):</strong> Stronger bonds vibrate at higher frequency. Triple bond &gt; Double bond &gt; Single bond</li>
+          <li><strong>Reduced Mass (μ):</strong> Lighter atoms vibrate faster. C-H stretches appear at higher frequency than C-D</li>
+          <li><strong>Bond Order:</strong> Higher bond order → higher force constant → higher frequency</li>
+          <li><strong>Conjugation:</strong> Reduces double bond character → lowers frequency (e.g., conjugated C=O at ~1680 vs isolated at 1715 cm⁻¹)</li>
+          <li><strong>Hybridization:</strong> sp C-H &gt; sp² C-H &gt; sp³ C-H (increasing s-character → shorter, stronger bond)</li>
+          <li><strong>H-Bonding:</strong> Lowers and broadens O-H and N-H stretching frequencies</li>
+        </ul>
+        <h4>Fundamental Modes of Vibration</h4>
+        <p>Formula: <strong>3N-6</strong> for nonlinear molecules, <strong>3N-5</strong> for linear molecules.</p>
+        <div class="table-wrap"><table>
+          <tr><th>Molecule</th><th>N (atoms)</th><th>Linear?</th><th>Formula</th><th>Modes</th></tr>
+          <tr><td>H₂O</td><td>3</td><td>No (bent)</td><td>3(3)−6</td><td><strong>3</strong></td></tr>
+          <tr><td>N₂O</td><td>3</td><td>Yes (N≡N-O)</td><td>3(3)−5</td><td><strong>4</strong></td></tr>
+          <tr><td>CO₂</td><td>3</td><td>Yes (O=C=O)</td><td>3(3)−5</td><td><strong>4</strong></td></tr>
+        </table></div>
+        <p><em>Note:</em> For CO₂, modes are: symmetric stretch (IR inactive — no dipole change), asymmetric stretch (IR active), and 2 degenerate bends. So only <strong>3 IR-active bands</strong> observed (2 unique frequencies).</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Explain the types of vibration in IR spectroscopy and give the applications of IR spectroscopy. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Types of Molecular Vibrations</h4>
+        <p>Vibrations are of two main types: <strong>Stretching</strong> and <strong>Bending.</strong></p>
+        <p><strong>1. Stretching Vibrations</strong> — change in bond length along the bond axis:</p>
+        <ul>
+          <li><em>Symmetric stretch:</em> Both atoms move equally in the same direction relative to the central atom</li>
+          <li><em>Asymmetric stretch:</em> One atom moves toward and the other away from the central atom</li>
+        </ul>
+        <p><strong>2. Bending Vibrations</strong> — change in bond angle:</p>
+        <ul>
+          <li><em>In-plane bending:</em> Scissoring (atoms move toward/away each other), Rocking (whole group rocks)</li>
+          <li><em>Out-of-plane bending:</em> Wagging (both H move same direction out of plane), Twisting (H atoms move in opposite directions out of plane)</li>
+        </ul>
+        <h4>Applications of IR Spectroscopy</h4>
+        <ul>
+          <li><strong>Functional group identification:</strong> Characteristic frequencies identify OH, NH, C=O, C≡N, etc.</li>
+          <li><strong>Structure determination:</strong> Fingerprint region (600–1500 cm⁻¹) is unique to each compound</li>
+          <li><strong>Purity analysis:</strong> Presence of impurities shows extra absorption bands</li>
+          <li><strong>Pharmaceutical industry:</strong> Quality control of drugs, identification of active ingredients</li>
+          <li><strong>Polymer analysis:</strong> Identification of polymer types and degree of polymerization</li>
+          <li><strong>Environmental analysis:</strong> Detection of atmospheric pollutants (CO, CO₂, SO₂)</li>
+          <li><strong>Forensic science:</strong> Paint, fiber, and drug analysis</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q3</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Predict the number of signals in ¹HNMR spectrum for: (i) (CH₃)₂CHCl (ii) Benzene (iii) CH₃CH₂OCH₃ (iv) H₂N-C₆H₄-CH₃ (v) Isobutylene <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Number of ¹H NMR Signals (chemically non-equivalent protons)</h4>
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>Compound</th><th>Distinct H environments</th><th>Signals</th></tr>
+          <tr><td>(i)</td><td>(CH₃)₂CHCl (isopropyl chloride)</td><td>6H of two equivalent CH₃ groups; 1H of CH</td><td><strong>2</strong></td></tr>
+          <tr><td>(ii)</td><td>C₆H₆ (Benzene)</td><td>All 6H are equivalent (symmetric ring)</td><td><strong>1</strong></td></tr>
+          <tr><td>(iii)</td><td>CH₃CH₂OCH₃ (methyl ethyl ether)</td><td>CH₃ of ethyl; CH₂; OCH₃</td><td><strong>3</strong></td></tr>
+          <tr><td>(iv)</td><td>H₂N-C₆H₄-CH₃ (p-toluidine)</td><td>NH₂; 2H ortho to NH₂; 2H meta to NH₂; CH₃</td><td><strong>4</strong></td></tr>
+          <tr><td>(v)</td><td>H₂C=C(CH₃)₂ (isobutylene)</td><td>=CH₂ vinyl protons; two equivalent CH₃ groups</td><td><strong>2</strong></td></tr>
+        </table></div>
+        <div class="highlight-box">Rule: Count groups of protons that are in identical chemical environments (related by symmetry). Each distinct environment gives one signal.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Write the synthesis and uses of any three polymers: PMMA, PVC, Buna-S, PET, Nylon-6,6. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>1. PVC (Polyvinyl Chloride)</h4>
+        <p><strong>Synthesis:</strong> Addition polymerization of vinyl chloride (chloroethene) using free radical initiator.</p>
+        <div class="formula">n CH₂=CHCl  →  −[CH₂−CHCl]ₙ−</div>
+        <p><strong>Uses:</strong> Water pipes, wire insulation, flooring, credit cards, raincoats, blood storage bags.</p>
+        <h4>2. PET (Polyethylene Terephthalate)</h4>
+        <p><strong>Synthesis:</strong> Condensation polymerization of ethylene glycol and terephthalic acid.</p>
+        <div class="formula">n HO-CH₂CH₂-OH  +  n HOOC-C₆H₄-COOH
+→  −[OOC-C₆H₄-COO-CH₂CH₂]ₙ−  +  2n H₂O</div>
+        <p><strong>Uses:</strong> Plastic bottles, polyester fibers (Terylene), food packaging, photographic films.</p>
+        <h4>3. Nylon-6,6</h4>
+        <p><strong>Synthesis:</strong> Condensation polymerization of hexamethylenediamine and adipic acid.</p>
+        <div class="formula">n H₂N(CH₂)₆NH₂  +  n HOOC(CH₂)₄COOH
+→  −[NH(CH₂)₆NH-CO(CH₂)₄CO]ₙ−  +  2n H₂O</div>
+        <p><strong>Uses:</strong> Ropes, gears, fabrics, toothbrush bristles, parachutes, stockings, tires.</p>
+        <h4>4. PMMA (Polymethyl Methacrylate — Acrylic/Plexiglass)</h4>
+        <p><strong>Synthesis:</strong> Free radical polymerization of methyl methacrylate.</p>
+        <div class="formula">n CH₂=C(CH₃)COOCH₃  →  −[CH₂−C(CH₃)(COOCH₃)]ₙ−</div>
+        <p><strong>Uses:</strong> Optical lenses, aircraft canopies, aquaria, contact lenses, paints, dental prosthetics.</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Discuss the classification of polymers in detail. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Classification of Polymers</h4>
+        <h4>1. Based on Source/Origin</h4>
+        <ul>
+          <li><em>Natural polymers:</em> Cellulose, starch, natural rubber, proteins, nucleic acids</li>
+          <li><em>Semi-synthetic:</em> Cellulose acetate, vulcanized rubber</li>
+          <li><em>Synthetic:</em> Nylon, PVC, PET, Bakelite</li>
+        </ul>
+        <h4>2. Based on Structure</h4>
+        <ul>
+          <li><em>Linear:</em> Long straight chain — HDPE, PVC, Nylon</li>
+          <li><em>Branched:</em> Side chains on main chain — LDPE, glycogen</li>
+          <li><em>Cross-linked (network):</em> 3D network — Bakelite, melamine, vulcanized rubber</li>
+        </ul>
+        <h4>3. Based on Polymerization Type</h4>
+        <ul>
+          <li><em>Addition polymers:</em> Monomers add without by-product — PE, PVC, PMMA, Teflon</li>
+          <li><em>Condensation polymers:</em> Monomers condense with elimination of small molecule (H₂O, HCl) — Nylon, PET, Bakelite</li>
+        </ul>
+        <h4>4. Based on Thermal Behavior</h4>
+        <ul>
+          <li><em>Thermoplastics:</em> Soften on heating, harden on cooling — PVC, PS, PE, Nylon</li>
+          <li><em>Thermosetting:</em> Harden permanently on heating (cross-linked) — Bakelite, urea-formaldehyde</li>
+        </ul>
+        <h4>5. Based on Molecular Forces</h4>
+        <ul>
+          <li><em>Elastomers:</em> Weak forces, high elasticity — natural rubber, neoprene, Buna-S</li>
+          <li><em>Fibres:</em> Strong H-bonds or dipole interactions — Nylon, polyester, silk</li>
+          <li><em>Plastics:</em> Intermediate properties — PVC, PE, PS</li>
+        </ul>
+        <h4>6. Based on Biodegradability</h4>
+        <ul>
+          <li><em>Biodegradable:</em> PHBV, PLA (polylactic acid)</li>
+          <li><em>Non-biodegradable:</em> PE, PVC, PS — persist for decades</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q4</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Write a short note on Green solvents. Give examples and write any three reactions which may occur in green solvent. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Green Solvents</h4>
+        <p>Green solvents are environmentally benign alternatives to conventional organic solvents. They are non-toxic, biodegradable, low volatile, reusable, and reduce hazardous waste generation.</p>
+        <h4>Types and Examples</h4>
+        <ul>
+          <li><strong>Water:</strong> The most abundant, cheap, non-toxic, non-flammable solvent. pH can be adjusted to control reactions.</li>
+          <li><strong>Supercritical CO₂ (scCO₂):</strong> CO₂ above T꜀=31.1°C and P꜀=73.8 atm acts as a tunable solvent. Easily removed after reaction, non-toxic, recyclable.</li>
+          <li><strong>Ionic Liquids (ILs):</strong> Room-temperature molten salts (e.g., [BMIM][BF₄], [EMIM][Cl]). Extremely low vapor pressure, thermally stable, tunable.</li>
+          <li><strong>Polyethylene Glycol (PEG):</strong> Water-soluble, non-toxic, biodegradable, recyclable.</li>
+          <li><strong>Bio-derived solvents:</strong> Ethanol, ethyl lactate, 2-methyl-THF (from biomass).</li>
+          <li><strong>Glycerol:</strong> Non-toxic by-product of biodiesel, excellent polar solvent.</li>
+        </ul>
+        <h4>Reactions in Green Solvents</h4>
+        <ol>
+          <li><strong>Diels-Alder in Water:</strong> Cyclopentadiene + methyl vinyl ketone in water gives endo product faster than in organic solvents (hydrophobic effect accelerates reaction).</li>
+          <li><strong>Pd-catalyzed coupling in ionic liquid:</strong> Suzuki coupling of aryl halides with boronic acids in [BMIM][BF₄] — high yield, catalyst can be recycled.</li>
+          <li><strong>Oxidation in scCO₂:</strong> Cyclohexane oxidation to cyclohexanol/cyclohexanone using O₂ in scCO₂ — no explosive peroxide formation, clean product separation.</li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Write the twelve principles of green chemistry and their importance in modern chemistry synthesis. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>12 Principles of Green Chemistry (Anastas &amp; Warner, 1998)</h4>
+        <div class="principle"><span class="p-num">01</span><span class="p-text"><strong>Prevention:</strong> It is better to prevent waste than to treat or clean up waste after it has been created.</span></div>
+        <div class="principle"><span class="p-num">02</span><span class="p-text"><strong>Atom Economy:</strong> Synthetic methods should be designed to maximize the incorporation of all materials in the final product.</span></div>
+        <div class="principle"><span class="p-num">03</span><span class="p-text"><strong>Less Hazardous Synthesis:</strong> Synthetic routes should use and generate substances with little or no toxicity to people and environment.</span></div>
+        <div class="principle"><span class="p-num">04</span><span class="p-text"><strong>Designing Safer Chemicals:</strong> Chemical products should preserve efficacy of function while reducing toxicity.</span></div>
+        <div class="principle"><span class="p-num">05</span><span class="p-text"><strong>Safer Solvents &amp; Auxiliaries:</strong> Use of auxiliary substances should be unnecessary; if used, they should be innocuous.</span></div>
+        <div class="principle"><span class="p-num">06</span><span class="p-text"><strong>Design for Energy Efficiency:</strong> Energy requirements should be minimized. Conduct reactions at ambient temperature/pressure when possible.</span></div>
+        <div class="principle"><span class="p-num">07</span><span class="p-text"><strong>Use of Renewable Feedstocks:</strong> Raw material or feedstock should be renewable rather than depleting whenever technically/economically practicable.</span></div>
+        <div class="principle"><span class="p-num">08</span><span class="p-text"><strong>Reduce Derivatives:</strong> Unnecessary derivatization (blocking, protection/deprotection) should be minimized or avoided.</span></div>
+        <div class="principle"><span class="p-num">09</span><span class="p-text"><strong>Catalysis:</strong> Catalytic reagents are superior to stoichiometric reagents. Reduce waste, improve selectivity.</span></div>
+        <div class="principle"><span class="p-num">10</span><span class="p-text"><strong>Design for Degradation:</strong> Chemical products should be designed to break down into innocuous products after use and not persist.</span></div>
+        <div class="principle"><span class="p-num">11</span><span class="p-text"><strong>Real-time Pollution Prevention:</strong> Analytical methodologies need to be developed to allow for real-time, in-process monitoring before hazardous substances form.</span></div>
+        <div class="principle"><span class="p-num">12</span><span class="p-text"><strong>Inherently Safer Chemistry:</strong> Substances used should be chosen to minimize the potential for accidents, explosions, and fires.</span></div>
+        <div class="highlight-box"><strong>Importance:</strong> These principles guide chemists to design cleaner, more efficient, and sustainable synthesis routes that reduce hazardous waste, lower energy consumption, protect human health, and conserve resources.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Write a note on "Advantages of using green solvents over organic solvents" OR Explain how green chemistry contributes to sustainable development. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Advantages of Green Solvents over Organic Solvents</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Property</th><th>Organic Solvents</th><th>Green Solvents</th></tr>
+          <tr><td>Toxicity</td><td>Often highly toxic (benzene, chloroform)</td><td>Non-toxic or low toxicity (water, PEG)</td></tr>
+          <tr><td>Volatility (VOC)</td><td>High VOC — air pollution</td><td>Near-zero VOC (ionic liquids, scCO₂)</td></tr>
+          <tr><td>Flammability</td><td>Often flammable/explosive</td><td>Non-flammable (water, ionic liquids)</td></tr>
+          <tr><td>Environmental fate</td><td>Persist, bioaccumulate</td><td>Biodegradable or recyclable</td></tr>
+          <tr><td>Waste generation</td><td>Large volumes of solvent waste</td><td>Minimal; recyclable solvents</td></tr>
+          <tr><td>Worker safety</td><td>Exposure hazards</td><td>Safer working conditions</td></tr>
+        </table></div>
+        <h4>Green Chemistry and Sustainable Development</h4>
+        <ul>
+          <li><strong>Reduced pollution:</strong> Prevention at source reduces end-of-pipe treatment costs</li>
+          <li><strong>Resource conservation:</strong> Atom economy and renewable feedstocks conserve materials</li>
+          <li><strong>Energy saving:</strong> Lower temperature processes reduce fossil fuel consumption</li>
+          <li><strong>Economic benefits:</strong> Less waste = lower disposal costs; catalysis = better yields</li>
+          <li><strong>Human health:</strong> Safer chemicals reduce occupational and community health risks</li>
+          <li><strong>Biodegradable products:</strong> Reduce long-term environmental burden</li>
+          <li><strong>SDGs alignment:</strong> Directly supports SDG 3 (good health), SDG 12 (responsible consumption), SDG 13 (climate action)</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q5</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain microwave heating in green chemistry. Also write its advantages over conventional heating methods. Give two examples of reactions facilitated by microwave heating. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Microwave Heating in Green Chemistry</h4>
+        <p>Microwave-assisted synthesis uses microwave radiation (frequency 2.45 GHz) to heat reaction mixtures. Microwaves interact with polar molecules through <strong>dipolar polarization</strong> and ionic conduction, causing rapid internal heating.</p>
+        <p><strong>Mechanism:</strong> Polar molecules try to align with the rapidly oscillating electric field, generating heat through molecular friction. This is called "dielectric heating."</p>
+        <h4>Advantages over Conventional Heating</h4>
+        <ul>
+          <li><strong>Speed:</strong> Reactions that take hours complete in minutes (100–1000× faster)</li>
+          <li><strong>Energy efficiency:</strong> Direct, instantaneous heating of sample — minimal heat loss to surroundings</li>
+          <li><strong>Higher yields:</strong> Rapid, uniform heating improves selectivity and yield</li>
+          <li><strong>Reduced side reactions:</strong> Short reaction time minimizes decomposition</li>
+          <li><strong>Cleaner reactions:</strong> Can work solvent-free, reducing waste</li>
+          <li><strong>Reproducibility:</strong> Temperature and pressure can be precisely controlled</li>
+          <li><strong>Safer:</strong> Closed-vessel microwave minimizes solvent vapors</li>
+        </ul>
+        <h4>Examples of Microwave-Facilitated Reactions</h4>
+        <ol>
+          <li><strong>Diels-Alder Reaction:</strong> Cyclopentadiene + dienophile — completes in 10 min by microwave vs 12 hrs conventionally.</li>
+          <li><strong>Fischer Esterification:</strong> Carboxylic acid + alcohol → ester in MW completes in 3–5 min, high conversion. Conventional method takes 4–8 hours with reflux.</li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Explain the use of ultrasound for organic transformation in green chemistry. Also write its advantages over conventional heating methods. Give two examples. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Ultrasound in Green Chemistry (Sonochemistry)</h4>
+        <p>Ultrasound (frequency: 20 kHz – 10 MHz) is used to promote chemical reactions through <strong>acoustic cavitation</strong>. When ultrasonic waves pass through a liquid, they create alternating high-pressure and low-pressure cycles, leading to formation, growth, and violent collapse of microbubbles.</p>
+        <h4>Cavitation</h4>
+        <p>Collapse of cavitation bubbles creates <strong>extreme local conditions</strong>: temperature ~5000 K, pressure ~1000 atm, and intense microjets and shockwaves. These conditions activate chemical bonds and accelerate reactions.</p>
+        <h4>Advantages over Conventional Methods</h4>
+        <ul>
+          <li><strong>Mild conditions:</strong> Reactions at room temperature that normally need high temp/pressure</li>
+          <li><strong>Enhanced mass transfer:</strong> Microjets break apart solid reagents, improve mixing</li>
+          <li><strong>Faster reaction rates:</strong> Rate enhancement by 10–1000 fold</li>
+          <li><strong>Higher yields and selectivity</strong></li>
+          <li><strong>Reduced reagent consumption</strong></li>
+          <li><strong>Compatible with water-based systems</strong></li>
+          <li><strong>No special energy source needed:</strong> Ultrasonic bath or probe is simple to use</li>
+        </ul>
+        <h4>Examples</h4>
+        <ol>
+          <li><strong>Reformatsky Reaction:</strong> Ultrasound activates zinc metal surface by removing oxide layer → faster reaction of α-bromo esters with aldehydes to give β-hydroxy esters.</li>
+          <li><strong>Esterification of alcohols</strong> using lipase enzyme under ultrasound — enzyme activity is enhanced, reaction time reduced from hours to minutes.</li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Discuss the role of green reagents in sustainable chemical processes. Discuss any two green reagents used in organic synthesis with examples. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Green Reagents</h4>
+        <p>Green reagents are substances used in chemical synthesis that are safer, produce minimal waste, and have lower environmental and health impact compared to traditional reagents. They align with green chemistry principles, especially atom economy and hazard reduction.</p>
+        <h4>Role in Sustainable Processes</h4>
+        <ul>
+          <li>Reduce generation of toxic by-products</li>
+          <li>Improve atom economy (all atoms go to product)</li>
+          <li>Enable use of renewable feedstocks</li>
+          <li>Allow reactions under mild, safe conditions</li>
+          <li>Can often be recycled/reused (catalytic amounts)</li>
+        </ul>
+        <h4>Green Reagent 1: Hydrogen Peroxide (H₂O₂)</h4>
+        <p>H₂O₂ is an excellent green oxidant. The only by-product is <strong>water</strong>.</p>
+        <div class="formula">Example: Epoxidation of alkenes
+  R-CH=CH₂  +  H₂O₂  →  Epoxide  +  H₂O  (with Ti-silicalite catalyst)
+  This replaces toxic stoichiometric oxidants like MnO₂, OsO₄, m-CPBA.</div>
+        <h4>Green Reagent 2: Molecular Oxygen (O₂) / Air</h4>
+        <p>O₂ from air is the ideal oxidant — atom-economical, cheap, abundant, no toxic by-products.</p>
+        <div class="formula">Example: Aerobic oxidation of alcohols
+  R-CH₂OH  +  ½O₂  →  R-CHO  +  H₂O
+  Using Pd or Au nanoparticle catalysts — replaces toxic Cr(VI) oxidants.</div>
+        <div class="highlight-box">Other examples of green reagents: Dimethyl carbonate (replaces toxic phosgene), N-halosuccinimide, polymer-supported reagents, enzymes (biocatalysts).</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PAPER 2: 2024-25 Sem II (BSM-190) ═══════════════════ -->
+<section class="paper-section" id="paper1">
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q1</span>
+      <span class="q-title">Attempt any Five parts of the following</span>
+      <span class="q-unit">Unit 1 &amp; 2</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain: (i) Ethylene glycol is more viscous than ethanol. (ii) o-nitrophenol is more volatile than p-nitrophenol. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>(i) Ethylene Glycol More Viscous than Ethanol</h4>
+        <p>Ethylene glycol (HOCH₂CH₂OH) has <strong>two -OH groups</strong>, while ethanol has one. This allows ethylene glycol to form an extensive <strong>3D hydrogen bond network</strong>, requiring more energy to break intermolecular forces during flow. More H-bonds = higher viscosity. Ethanol forms fewer H-bonds → flows more easily → lower viscosity.</p>
+        <h4>(ii) o-Nitrophenol More Volatile than p-Nitrophenol</h4>
+        <p>In <strong>o-nitrophenol</strong>, the -OH and -NO₂ groups are adjacent (ortho), enabling formation of an <strong>intramolecular hydrogen bond</strong>. This locks the molecule internally and prevents intermolecular H-bonding → weak intermolecular forces → <strong>lower boiling point, higher volatility</strong>.</p>
+        <p>In <strong>p-nitrophenol</strong>, no intramolecular H-bond is possible (groups too far apart), so it forms strong <strong>intermolecular H-bonds</strong> with neighboring molecules → higher boiling point, lower volatility.</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">How does electronegativity of elements vary across a period and down a group? Explain with examples. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Across a Period (Left → Right)</h4>
+        <p>Electronegativity <strong>increases</strong> across a period because nuclear charge increases while atomic radius decreases. The nucleus exerts a stronger pull on bonding electrons.</p>
+        <p>Example: Na(0.9) &lt; Mg(1.2) &lt; Al(1.5) &lt; Si(1.8) &lt; P(2.1) &lt; S(2.5) &lt; Cl(3.0) &lt; Ar(–)</p>
+        <h4>Down a Group (Top → Bottom)</h4>
+        <p>Electronegativity <strong>decreases</strong> down a group because atomic radius increases (more electron shells added), so the bonding electrons are farther from the nucleus and shielded by more inner electrons.</p>
+        <p>Example: F(4.0) &gt; Cl(3.0) &gt; Br(2.8) &gt; I(2.5)</p>
+        <div class="highlight-box">Most electronegative element: <strong>Fluorine (F) = 4.0</strong> on Pauling scale. Least electronegative among nonmetals: Cs (0.79).</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Explain the mechanism of Cannizzaro reaction with the help of a suitable example. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Cannizzaro Reaction</h4>
+        <p>Aldehydes that lack α-hydrogen undergo <strong>self-disproportionation</strong> in the presence of concentrated NaOH — one molecule is oxidized to carboxylate salt, and another is reduced to alcohol.</p>
+        <div class="formula">Example: Benzaldehyde
+2 C₆H₅CHO  +  NaOH  →  C₆H₅COONa  +  C₆H₅CH₂OH</div>
+        <h4>Mechanism (3 steps)</h4>
+        <ol>
+          <li><strong>Nucleophilic addition:</strong> OH⁻ attacks the carbonyl carbon of one aldehyde molecule → alkoxide intermediate (C₆H₅CH(OH)O⁻)</li>
+          <li><strong>Hydride transfer:</strong> The hydride (H⁻) from the intermediate is transferred to the carbonyl carbon of a second aldehyde molecule (intermolecular 1,5 or direct) → forms alkoxide of alcohol and carboxylate</li>
+          <li><strong>Proton transfer:</strong> The alkoxide is protonated to give the alcohol product</li>
+        </ol>
+        <div class="highlight-box">Condition: Requires no α-H (e.g., HCHO, C₆H₅CHO, (CH₃)₃CCHO). Cannot occur with acetaldehyde (has α-H → aldol condensation instead).</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">d</span>
+        <span class="sq-question">Write a short note on ozone depletion and its harmful effects. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Ozone Depletion</h4>
+        <p>The ozone layer (stratosphere, 15–35 km altitude) absorbs harmful UV-B and UV-C radiation from the sun. Depletion refers to the thinning of this protective layer.</p>
+        <h4>Mechanism (CFC-mediated)</h4>
+        <div class="formula">CFCl₃  →  (UV) → CFCl₂•  +  Cl•
+Cl•  +  O₃  →  ClO•  +  O₂
+ClO•  +  O  →  Cl•  +  O₂   (chain reaction — one Cl destroys ~100,000 O₃)</div>
+        <h4>Main Causes</h4>
+        <p>CFCs (chlorofluorocarbons from refrigerants, aerosols), HCFCs, halons, nitrous oxide (N₂O), methyl bromide.</p>
+        <h4>Harmful Effects</h4>
+        <ul>
+          <li>Increased UV-B radiation reaching Earth's surface</li>
+          <li><strong>Human health:</strong> Skin cancer, cataracts, immune suppression</li>
+          <li><strong>Marine ecosystems:</strong> Damages phytoplankton, reduces photosynthesis</li>
+          <li><strong>Plants:</strong> Reduced crop yields, chlorophyll destruction</li>
+          <li><strong>Materials:</strong> Degradation of plastics, rubber, paints</li>
+        </ul>
+        <div class="highlight-box">The "ozone hole" over Antarctica was first reported in 1985. The Montreal Protocol (1987) banned CFCs globally.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">e</span>
+        <span class="sq-question">Draw the MO diagram of O₂ molecule and explain its paramagnetic nature. Determine bond order of O₂, O₂⁺ and O₂⁻. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>MO Configuration of O₂ (16 electrons)</h4>
+        <div class="formula">σ1s² σ*1s² σ2s² σ*2s² σ2p² π2p⁴ π*2p²</div>
+        <h4>Paramagnetism of O₂</h4>
+        <p>The two electrons in π*2p orbitals occupy two <strong>degenerate</strong> (equal energy) π*2p orbitals, one in each, with <strong>parallel spins</strong> (Hund's rule). The presence of <strong>two unpaired electrons</strong> makes O₂ <strong>paramagnetic</strong> — attracted to magnetic fields.</p>
+        <h4>Bond Orders</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Species</th><th>Electrons</th><th>Configuration (π*2p)</th><th>Bond Order</th><th>Unpaired e⁻</th></tr>
+          <tr><td>O₂</td><td>16</td><td>π*2p²</td><td>(10−6)/2 = <strong>2</strong></td><td>2 (paramagnetic)</td></tr>
+          <tr><td>O₂⁺</td><td>15</td><td>π*2p¹</td><td>(10−5)/2 = <strong>2.5</strong></td><td>1 (paramagnetic)</td></tr>
+          <tr><td>O₂⁻</td><td>17</td><td>π*2p³</td><td>(10−7)/2 = <strong>1.5</strong></td><td>1 (paramagnetic)</td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">f</span>
+        <span class="sq-question">Write a short note on the main impurities present in water and their effects. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Main Impurities in Water</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Impurity</th><th>Examples</th><th>Effects</th></tr>
+          <tr><td>Dissolved salts (hardness)</td><td>Ca²⁺, Mg²⁺ bicarbonates, sulfates</td><td>Scaling in boilers/pipes, soap wastage, cardiovascular effects</td></tr>
+          <tr><td>Dissolved gases</td><td>CO₂, H₂S, Cl₂, O₂</td><td>Corrosion, taste/odor problems; excess O₂ — corrosion</td></tr>
+          <tr><td>Microorganisms</td><td>Bacteria, viruses, protozoa</td><td>Waterborne diseases — cholera, typhoid, hepatitis, diarrhea</td></tr>
+          <tr><td>Heavy metals</td><td>Pb, Hg, As, Cd, Cr</td><td>Toxic; bioaccumulation; neurological damage, cancer</td></tr>
+          <tr><td>Organic matter</td><td>Pesticides, industrial effluents, oil</td><td>Endocrine disruption, carcinogenic effects</td></tr>
+          <tr><td>Suspended particles</td><td>Sand, clay, algae</td><td>Turbidity, clog pipes, harbor pathogens</td></tr>
+          <tr><td>Fluoride</td><td>F⁻ &gt; 1.5 ppm</td><td>Dental/skeletal fluorosis</td></tr>
+          <tr><td>Nitrates</td><td>NO₃⁻ from fertilizers</td><td>Methemoglobinemia (blue baby syndrome) in infants</td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">g</span>
+        <span class="sq-question">Explain the principle of Zeolite process of water softening. Give the chemical reactions taking place during the softening of water with this process. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Zeolite (Permutit) Process</h4>
+        <p><strong>Principle:</strong> Zeolite (hydrated sodium aluminosilicate, Na₂O·Al₂O₃·xSiO₂·yH₂O, denoted Na₂Ze) is a natural or synthetic ion-exchange material. It exchanges its Na⁺ ions for Ca²⁺ and Mg²⁺ ions present in hard water.</p>
+        <h4>Softening Reactions</h4>
+        <div class="formula">Ca²⁺ (hard water) + Na₂Ze  →  CaZe  +  2Na⁺
+Mg²⁺ (hard water) + Na₂Ze  →  MgZe  +  2Na⁺</div>
+        <p>Hard water is passed through a zeolite bed. Ca²⁺ and Mg²⁺ replace Na⁺ in zeolite → water exits as soft water (contains Na⁺, which doesn't cause hardness).</p>
+        <h4>Regeneration of Spent Zeolite</h4>
+        <div class="formula">CaZe  +  2NaCl  →  Na₂Ze  +  CaCl₂
+MgZe  +  2NaCl  →  Na₂Ze  +  MgCl₂</div>
+        <p>Brine (10% NaCl solution) is passed through exhausted zeolite to regenerate it.</p>
+        <div class="highlight-box"><strong>Limitation:</strong> Cannot remove acidic salts. Not suitable for turbid/colored water (clogs zeolite). Cannot remove temporary hardness-causing CO₂.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q2</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain various electronic transitions during absorption of UV-Visible radiation by molecules. Describe various applications of this technique. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Electronic Transitions in UV-Visible Spectroscopy</h4>
+        <p>When a molecule absorbs UV/Vis radiation, electrons in lower energy orbitals are promoted to higher energy orbitals. The four main transitions (in increasing energy/decreasing wavelength) are:</p>
+        <div class="table-wrap"><table>
+          <tr><th>Transition</th><th>Region</th><th>ε</th><th>Examples</th></tr>
+          <tr><td>n → π*</td><td>250–380 nm (visible/near UV)</td><td>10–100 (weak)</td><td>Aldehydes, ketones, azo compounds</td></tr>
+          <tr><td>π → π*</td><td>150–250 nm</td><td>10³–10⁵ (strong)</td><td>Conjugated dienes, aromatics, α,β-unsaturated carbonyls</td></tr>
+          <tr><td>n → σ*</td><td>150–250 nm</td><td>100–3000</td><td>Saturated O, N, S, halogen compounds</td></tr>
+          <tr><td>σ → σ*</td><td>&lt;150 nm (vacuum UV)</td><td>Very high</td><td>C-H, C-C sigma bonds</td></tr>
+        </table></div>
+        <p><strong>Key concept:</strong> Conjugation lowers the energy gap between π and π*, shifting absorption to longer wavelengths (bathochromic/red shift).</p>
+        <h4>Applications of UV-Visible Spectroscopy</h4>
+        <ul>
+          <li><strong>Quantitative analysis:</strong> Concentration determination using Beer-Lambert law (colorimetry)</li>
+          <li><strong>Identification of functional groups:</strong> Chromophores and auxochromes give characteristic λ_max</li>
+          <li><strong>Study of reaction kinetics:</strong> Monitor absorbance change over time</li>
+          <li><strong>Pharmaceutical analysis:</strong> Drug purity, identity, concentration in formulations</li>
+          <li><strong>Food industry:</strong> Color additives, vitamin analysis</li>
+          <li><strong>Environmental monitoring:</strong> Water/air pollutants (phenols, metal ions, NO₂)</li>
+          <li><strong>Biological research:</strong> Protein and DNA concentration (A₂₆₀, A₂₈₀)</li>
+          <li><strong>Study of conjugation:</strong> Woodward's rules for predicting λ_max of dienes/enones</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Explain the following terms (Any five): Absorbance, Transmittance, Chromophore, Auxochrome, Bathochromic Shift, Hypsochromic Shift. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>1. Absorbance (A)</h4>
+        <p>A = log(I₀/I). Measure of how much radiation is absorbed. Directly proportional to concentration and path length (Beer-Lambert law). Range: 0 (no absorption) to ∞.</p>
+        <h4>2. Transmittance (T)</h4>
+        <p>T = I/I₀. The fraction of light that passes through the sample. T = 1 (no absorption) to 0 (complete absorption). A = −log T.</p>
+        <h4>3. Chromophore</h4>
+        <p>An atom or group of atoms in a molecule responsible for the characteristic absorption in UV/Vis region. Chromophores contain π electrons or lone pairs. Examples: −C=C−, −C=O, −N=N−, −NO₂, −C≡N.</p>
+        <h4>4. Auxochrome</h4>
+        <p>A substituent that alone does not absorb UV/Vis radiation but when attached to a chromophore, enhances its absorption intensity and shifts λ_max to longer wavelength. Examples: −OH, −NH₂, −OCH₃, −Cl.</p>
+        <h4>5. Bathochromic Shift (Red Shift)</h4>
+        <p>A shift of absorption maximum (λ_max) to <strong>longer wavelength</strong> (lower energy). Caused by conjugation, auxochromes, solvent effects. Example: Acetone in hexane absorbs at 279 nm; in water at 264 nm (hypsochromic).</p>
+        <h4>6. Hypsochromic Shift (Blue Shift)</h4>
+        <p>A shift of λ_max to <strong>shorter wavelength</strong> (higher energy). Caused by removing conjugation, protonation of nitrogen, change to less polar solvent. Example: Protonation of aniline shifts n→π* band to shorter λ.</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Explain the principle of IR spectroscopy using diagram. What are the conditions for a molecular vibration to be IR active? What are the IR-active and IR-inactive transitions for CO₂? <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Principle of IR Spectroscopy</h4>
+        <p>Infrared spectroscopy is based on the absorption of IR radiation (4000–400 cm⁻¹) by molecules which excites molecular vibrations. When the frequency of IR radiation matches the natural vibrational frequency of a bond, the molecule absorbs energy and the bond vibration is amplified.</p>
+        <h4>Condition for IR Activity</h4>
+        <div class="highlight-box">A molecular vibration is IR active ONLY if it results in a <strong>change in dipole moment</strong> of the molecule. Symmetric molecules or symmetric vibrations that don't change dipole moment are IR inactive.</div>
+        <h4>IR Transitions in CO₂</h4>
+        <p>CO₂ is a linear triatomic molecule with 4 vibrational modes (3N−5 = 4):</p>
+        <div class="table-wrap"><table>
+          <tr><th>Mode</th><th>Description</th><th>IR Activity</th><th>~Wavenumber</th></tr>
+          <tr><td>Symmetric stretch (ν₁)</td><td>Both O move outward symmetrically; C stationary</td><td><strong>IR Inactive</strong> (no Δμ)</td><td>1388 cm⁻¹</td></tr>
+          <tr><td>Asymmetric stretch (ν₃)</td><td>One O moves outward while other moves inward</td><td><strong>IR Active</strong> (Δμ ≠ 0)</td><td>2349 cm⁻¹</td></tr>
+          <tr><td>In-plane bending (ν₂a)</td><td>O-C-O angle changes in plane</td><td><strong>IR Active</strong></td><td>667 cm⁻¹</td></tr>
+          <tr><td>Out-of-plane bending (ν₂b)</td><td>O-C-O angle changes out of plane (degenerate)</td><td><strong>IR Active</strong></td><td>667 cm⁻¹</td></tr>
+        </table></div>
+        <p>Note: ν₂a and ν₂b are degenerate (same energy), so CO₂ shows <strong>2 main IR absorption bands</strong>.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q3</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Predict ¹H NMR signals for: (i) CH₃-CO-CH₃, (ii) CH₃-CH₂-CO-CH₃, (iii) CH₂=C(Cl)-CH₃, (iv) H₃C-C₆H₄-OCH₃, (v) H₃C-CH(OH)-CH₃ <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>Compound</th><th>Distinct H environments</th><th>Signals</th></tr>
+          <tr><td>(i)</td><td>CH₃-CO-CH₃ (Acetone)</td><td>Both CH₃ groups are equivalent</td><td><strong>1</strong></td></tr>
+          <tr><td>(ii)</td><td>CH₃-CH₂-CO-CH₃ (Methyl ethyl ketone)</td><td>CH₃ (next to C=O); CH₂; CH₃ of ethyl</td><td><strong>3</strong></td></tr>
+          <tr><td>(iii)</td><td>CH₂=C(Cl)-CH₃ (2-chloropropene)</td><td>=CH₂ (two vinyl H are non-equiv due to restricted rotation: Ha, Hb); CH₃</td><td><strong>3</strong></td></tr>
+          <tr><td>(iv)</td><td>H₃C-C₆H₄-OCH₃ (p-methoxytoluene)</td><td>CH₃ of methyl; OCH₃; 2 sets of aromatic H (2H ortho to CH₃, 2H ortho to OCH₃)</td><td><strong>4</strong></td></tr>
+          <tr><td>(v)</td><td>H₃C-CH(OH)-CH₃ (Isopropanol)</td><td>Two equivalent CH₃; CH; OH</td><td><strong>3</strong></td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Write an explanatory note on the incineration and its use for the disposal of polymeric waste. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Incineration of Polymeric Waste</h4>
+        <p><strong>Definition:</strong> Incineration is the controlled <strong>high-temperature combustion</strong> (800–1200°C) of solid waste, including plastic polymers, in specially designed incinerators.</p>
+        <h4>Process</h4>
+        <ol>
+          <li><strong>Primary combustion chamber:</strong> Waste is fed and burns at 800°C in presence of excess air</li>
+          <li><strong>Secondary chamber:</strong> Gases and residues undergo complete combustion at ~1000°C</li>
+          <li><strong>Heat recovery:</strong> Heat from combustion is used to generate steam/electricity (Waste-to-Energy, WtE)</li>
+          <li><strong>Gas cleaning:</strong> Flue gases pass through scrubbers, electrostatic precipitators, and filters to remove pollutants</li>
+          <li><strong>Ash disposal:</strong> Bottom ash (~10–25% of input) is landfilled or used in construction</li>
+        </ol>
+        <h4>Advantages</h4>
+        <ul>
+          <li>Reduces waste volume by ~90% (mass by ~75%)</li>
+          <li>Generates electricity/heat (energy recovery)</li>
+          <li>Destroys pathogens and hazardous organic compounds</li>
+          <li>Suitable for mixed plastics that are difficult to separate/recycle</li>
+        </ul>
+        <h4>Disadvantages / Environmental Concerns</h4>
+        <ul>
+          <li>PVC combustion releases toxic <strong>HCl and dioxins</strong></li>
+          <li>Incomplete combustion of styrene/PS releases carcinogenic PAHs</li>
+          <li>CO₂ and CO emissions contribute to greenhouse effect</li>
+          <li>Fly ash contains heavy metals — hazardous disposal needed</li>
+          <li>High capital and operating cost for pollution control equipment</li>
+        </ul>
+        <div class="highlight-box">Modern incineration with proper emission controls is considered a viable last-resort for non-recyclable polymeric waste. Preferred hierarchy: Reduce → Reuse → Recycle → Recover energy (incinerate) → Landfill.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Give the synthesis (equations) of the following polymers: PVC, PET, PMMA, Buna-N and Nylon-6,6. OR Give the classification of polymers. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Synthesis of Polymers</h4>
+        <h4>1. PVC (Polyvinyl Chloride)</h4>
+        <div class="formula">n CH₂=CH-Cl  →  −(CH₂-CHCl)ₙ−
+(Free radical addition polymerization)</div>
+        <h4>2. PET (Polyethylene Terephthalate)</h4>
+        <div class="formula">n HO-CH₂CH₂-OH  +  n HOOC-C₆H₄-COOH
+→  −[−OCH₂CH₂OOC-C₆H₄-CO−]ₙ−  +  2nH₂O
+(Condensation polymerization)</div>
+        <h4>3. PMMA (Polymethyl Methacrylate)</h4>
+        <div class="formula">n CH₂=C(CH₃)(COOCH₃)  →  −[CH₂-C(CH₃)(COOCH₃)]ₙ−
+(Free radical addition polymerization)</div>
+        <h4>4. Buna-N (Nitrile Rubber / NBR)</h4>
+        <div class="formula">n CH₂=CH-CH=CH₂  +  n CH₂=CH-CN
+Butadiene    +    Acrylonitrile
+→  −(CH₂-CH=CH-CH₂-CH₂-CHCN)ₙ−
+(Emulsion copolymerization)</div>
+        <h4>5. Nylon-6,6</h4>
+        <div class="formula">n H₂N-(CH₂)₆-NH₂  +  n HOOC-(CH₂)₄-COOH
+Hexamethylenediamine  +  Adipic acid
+→  −[NH-(CH₂)₆-NH-CO-(CH₂)₄-CO]ₙ−  +  2nH₂O
+(Condensation polymerization)</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q4 Paper2 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q4</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Compare traditional chemical synthesis pathways with green chemical synthesis pathways. Highlight differences in terms of efficiency, waste production, and environmental impact with two industrial examples. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Traditional vs. Green Synthesis Pathways</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Parameter</th><th>Traditional Synthesis</th><th>Green Synthesis</th></tr>
+          <tr><td>Atom Economy</td><td>Low; many atoms wasted as by-products</td><td>High; maximizes atoms in final product</td></tr>
+          <tr><td>Waste generation</td><td>Large volumes of solvent/reagent waste</td><td>Minimal waste; waste prevention by design</td></tr>
+          <tr><td>Solvents</td><td>Toxic organic solvents (DCM, chloroform)</td><td>Water, ionic liquids, scCO₂, solvent-free</td></tr>
+          <tr><td>Reagents</td><td>Often stoichiometric, toxic (Cr(VI), phosgene)</td><td>Catalytic, green reagents (H₂O₂, O₂)</td></tr>
+          <tr><td>Energy</td><td>High energy (reflux, high pressure)</td><td>Microwave, ultrasound — energy efficient</td></tr>
+          <tr><td>Safety</td><td>Hazardous intermediates, explosion risks</td><td>Inherently safer conditions</td></tr>
+          <tr><td>Environmental impact</td><td>High — persistent pollutants, heavy metals</td><td>Low — biodegradable products/by-products</td></tr>
+        </table></div>
+        <h4>Industrial Examples</h4>
+        <p><strong>Example 1: Ibuprofen Synthesis</strong></p>
+        <ul>
+          <li><em>Traditional (Boots method):</em> 6-step synthesis, 40% atom economy, large waste</li>
+          <li><em>Green (BHC process):</em> 3-step, 77% atom economy, HF catalyst recycled — won Green Chemistry Award</li>
+        </ul>
+        <p><strong>Example 2: Adipic Acid Production</strong></p>
+        <ul>
+          <li><em>Traditional:</em> Cyclohexane oxidation with HNO₃ → produces N₂O (greenhouse gas)</li>
+          <li><em>Green:</em> Oxidation of cyclohexene with H₂O₂ using tungsten catalyst — no N₂O, water as by-product</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Explain microwave-assisted synthesis. How does it differ from conventional heating? What are its advantages? Give two examples of reactions facilitated by microwave heating. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Microwave-Assisted Synthesis</h4>
+        <p>Microwave-assisted synthesis uses electromagnetic radiation at 2.45 GHz to heat polar solvents and reagents through <strong>dielectric heating</strong>. Unlike conventional heating where heat flows from an external source inward, microwave energy is absorbed directly by the molecules.</p>
+        <h4>Differences from Conventional Heating</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Aspect</th><th>Conventional</th><th>Microwave</th></tr>
+          <tr><td>Heating mode</td><td>Conduction/convection from outside</td><td>Direct volumetric internal heating</td></tr>
+          <tr><td>Heating rate</td><td>Slow, temperature gradients</td><td>Rapid, uniform heating</td></tr>
+          <tr><td>Temperature control</td><td>Difficult</td><td>Precise (closed vessel)</td></tr>
+          <tr><td>Reaction time</td><td>Hours to days</td><td>Minutes</td></tr>
+          <tr><td>Energy efficiency</td><td>Low (heats vessel and surroundings)</td><td>High (heats only the reaction mixture)</td></tr>
+        </table></div>
+        <h4>Advantages</h4>
+        <ul>
+          <li>100–1000× faster reaction rates</li>
+          <li>Higher yields, better purity</li>
+          <li>Reduced side reactions</li>
+          <li>Possible to run reactions solvent-free</li>
+          <li>Simple, safe, reproducible</li>
+        </ul>
+        <h4>Examples</h4>
+        <ol>
+          <li><strong>Knoevenagel Condensation:</strong> Aldehyde + active methylene compound (e.g., malonic acid) → Knoevenagel product in MW within 5 min vs 4 hrs conventional.</li>
+          <li><strong>Biginelli Reaction:</strong> Three-component synthesis of dihydropyrimidines from aldehyde, urea, and ethyl acetoacetate completes in 15 min under MW, 80–95% yield.</li>
+        </ol>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Write the twelve principles of green chemistry and their importance in modern chemical practices. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p><em>→ Same as Paper 1, Q4(b). The 12 principles are listed in full detail there. Summary below:</em></p>
+        <div class="principle"><span class="p-num">01</span><span class="p-text"><strong>Prevention</strong> of waste</span></div>
+        <div class="principle"><span class="p-num">02</span><span class="p-text"><strong>Atom Economy</strong> — maximize incorporation of materials</span></div>
+        <div class="principle"><span class="p-num">03</span><span class="p-text"><strong>Less Hazardous Synthesis</strong></span></div>
+        <div class="principle"><span class="p-num">04</span><span class="p-text"><strong>Designing Safer Chemicals</strong></span></div>
+        <div class="principle"><span class="p-num">05</span><span class="p-text"><strong>Safer Solvents and Auxiliaries</strong></span></div>
+        <div class="principle"><span class="p-num">06</span><span class="p-text"><strong>Design for Energy Efficiency</strong></span></div>
+        <div class="principle"><span class="p-num">07</span><span class="p-text"><strong>Renewable Feedstocks</strong></span></div>
+        <div class="principle"><span class="p-num">08</span><span class="p-text"><strong>Reduce Derivatives</strong></span></div>
+        <div class="principle"><span class="p-num">09</span><span class="p-text"><strong>Catalysis</strong> over stoichiometric reagents</span></div>
+        <div class="principle"><span class="p-num">10</span><span class="p-text"><strong>Design for Degradation</strong></span></div>
+        <div class="principle"><span class="p-num">11</span><span class="p-text"><strong>Real-time Pollution Prevention</strong></span></div>
+        <div class="principle"><span class="p-num">12</span><span class="p-text"><strong>Inherently Safer Chemistry</strong></span></div>
+        <div class="highlight-box"><strong>Importance:</strong> These principles transform chemistry from hazardous to sustainable, reducing environmental burden, improving worker safety, cutting costs through waste reduction, and enabling cleaner industrial processes.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- Q5 Paper2 -->
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q5</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain the importance of green solvents in chemical reactions. How do they contribute to eco-friendly chemical processes? Give two examples of green solvents and reactions. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Importance of Green Solvents</h4>
+        <p>Solvents constitute the largest volume of waste in pharmaceutical and chemical industries (up to 80% of total waste). Green solvents drastically reduce environmental and health impact while maintaining or improving reaction performance.</p>
+        <h4>Contribution to Eco-friendly Processes</h4>
+        <ul>
+          <li>Eliminate or reduce volatile organic compound (VOC) emissions</li>
+          <li>Reduce energy for distillation/separation (low boiling point or easily recycled)</li>
+          <li>Many are derived from renewable biomass (ethanol, 2-MeTHF)</li>
+          <li>Biodegradable — don't persist in environment</li>
+          <li>Can enhance reaction rates through specific effects (e.g., hydrophobic effect in water)</li>
+          <li>Enable catalytic systems that wouldn't work in organic solvents</li>
+        </ul>
+        <h4>Examples</h4>
+        <p><strong>1. Water as solvent — Diels-Alder reaction:</strong></p>
+        <div class="formula">Cyclopentadiene + methyl vinyl ketone → norbornene derivative
+(100× faster in water than in organic solvents due to hydrophobic effect)</div>
+        <p><strong>2. Ionic Liquid [BMIM][PF₆] — Heck Reaction:</strong></p>
+        <div class="formula">ArX + CH₂=CH₂ → Ar-CH=CH₂ (Pd-catalyzed)
+In ionic liquid: Pd catalyst is retained in IL phase,
+product separates, catalyst reused 5+ times</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Explain characteristics of green reagents. Provide examples and their advantages over traditional reagents. Provide two examples of commonly used green reagents. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Characteristics of Green Reagents</h4>
+        <ul>
+          <li>Non-toxic or low toxicity</li>
+          <li>Derived from renewable resources where possible</li>
+          <li>Produce harmless or easily handled by-products</li>
+          <li>High atom economy — most of reagent ends up in product</li>
+          <li>Catalytic (not stoichiometric) use preferred</li>
+          <li>Easily separated and recycled</li>
+          <li>Biodegradable</li>
+          <li>Stable and safe to store/handle</li>
+        </ul>
+        <h4>Examples of Green Reagents</h4>
+        <p><strong>1. Hydrogen Peroxide (H₂O₂)</strong></p>
+        <ul>
+          <li>Green oxidant — only by-product is water</li>
+          <li>Replaces toxic MnO₂, K₂Cr₂O₇, OsO₄</li>
+          <li>Example: Epoxidation of propylene → propylene oxide (industrial) with Ti/SiO₂ catalyst</li>
+        </ul>
+        <p><strong>2. Dimethyl Carbonate (DMC)</strong></p>
+        <ul>
+          <li>Green alternative to phosgene (COCl₂, highly toxic) and dimethyl sulfate</li>
+          <li>Non-toxic, biodegradable, low persistence</li>
+          <li>Used as methylating agent: ArOH + DMC → ArOCH₃ + CO₂ + CH₃OH</li>
+          <li>Also used as carbonylating agent to make polycarbonates cleanly</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Illustrate the use of ultrasound technique in green chemistry. How does it enhance reaction efficiency? Give two examples of reactions facilitated by ultrasound. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Ultrasound in Green Chemistry</h4>
+        <p>See Paper 1, Q5(b) for full mechanism. Brief summary: Ultrasound (20 kHz–10 MHz) creates acoustic cavitation in liquids — microbubbles collapse to generate local temperatures of ~5000 K and pressures of ~1000 atm.</p>
+        <h4>Enhancement of Reaction Efficiency</h4>
+        <ul>
+          <li><strong>Mass transfer:</strong> Microstreaming and microjets improve mixing and contact between reagents/catalysts</li>
+          <li><strong>Surface activation:</strong> Cleans and activates metal surfaces (removes oxide layers)</li>
+          <li><strong>Emulsification:</strong> Creates fine emulsions — increases reaction interface area</li>
+          <li><strong>In-situ generation of reactive species:</strong> Radical formation under cavitation conditions</li>
+        </ul>
+        <h4>Examples</h4>
+        <ol>
+          <li><strong>Barbier Reaction:</strong> Allylation of aldehydes with allyl bromide and zinc in water under ultrasound — completes in 30 min vs hours under conventional conditions. Zinc surface is activated by cavitation.</li>
+          <li><strong>Synthesis of β-lactams:</strong> [2+2] cycloaddition of ketenes with imines under ultrasound — improved diastereoselectivity, shorter reaction time, milder conditions than conventional.</li>
+        </ol>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PAPER 3: 2024-25 Sem I (BSM-140) ═══════════════════ -->
+<section class="paper-section" id="paper2">
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q1</span>
+      <span class="q-title">Attempt any Five parts of the following</span>
+      <span class="q-unit">Unit 1 &amp; 2</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">How does atomic radius vary across a period and down a group? Explain with examples. Describe factors influencing these changes. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Atomic Radius Across a Period (Left → Right)</h4>
+        <p>Atomic radius <strong>decreases</strong> across a period. As nuclear charge increases, the additional electrons are added to the same shell (same shielding effect), so the increased nuclear charge pulls electrons closer, <strong>reducing atomic size</strong>.</p>
+        <p>Example: Na(186 pm) &gt; Mg(160 pm) &gt; Al(143 pm) &gt; Si(117 pm) &gt; P(110 pm) &gt; S(104 pm) &gt; Cl(99 pm)</p>
+        <h4>Atomic Radius Down a Group (Top → Bottom)</h4>
+        <p>Atomic radius <strong>increases</strong> down a group. Each successive element has one more electron shell, increasing the distance between the nucleus and outer electrons. Increased shielding by inner electrons weakens nuclear pull on outer electrons.</p>
+        <p>Example: Li(152 pm) &lt; Na(186 pm) &lt; K(227 pm) &lt; Rb(248 pm) &lt; Cs(265 pm)</p>
+        <h4>Factors Influencing Atomic Radius</h4>
+        <ul>
+          <li><strong>Nuclear charge (Z):</strong> Higher Z → stronger pull → smaller radius</li>
+          <li><strong>Number of shells (n):</strong> More shells → larger radius</li>
+          <li><strong>Shielding effect:</strong> Inner electrons shield outer electrons from nuclear charge → reduced effective nuclear charge → larger radius</li>
+          <li><strong>Effective nuclear charge (Z_eff = Z − σ):</strong> Higher Z_eff → smaller radius</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Draw the MO diagram of CO molecule and determine the bond order of CO⁺ molecule. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Molecular Orbital Configuration of CO (14 electrons)</h4>
+        <p>CO is a heteronuclear diatomic molecule. Its MO configuration (follows N₂ pattern due to close electronegativities):</p>
+        <div class="formula">σ1s² σ*1s² σ2s² σ*2s² π2p⁴ σ2p²</div>
+        <h4>Bond Order of CO</h4>
+        <div class="formula">BO = (bonding e⁻ − antibonding e⁻) / 2
+   = (10 − 4) / 2 = <strong>3</strong>  (triple bond)</div>
+        <p>CO is diamagnetic (no unpaired electrons), isoelectronic with N₂, and has a bond order of 3.</p>
+        <h4>Bond Order of CO⁺</h4>
+        <p>CO⁺ has 13 electrons. One electron is removed from σ2p (HOMO, slightly bonding):</p>
+        <div class="formula">Configuration: σ1s² σ*1s² σ2s² σ*2s² π2p⁴ σ2p¹
+BO = (9 − 4) / 2 = <strong>2.5</strong></div>
+        <div class="highlight-box">CO⁺ has a lower bond order (2.5) than CO (3), so CO⁺ has a weaker, longer bond than CO.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Explain: (i) HF has higher boiling point than HCl. (ii) p-nitrophenol is more soluble in water than o-nitrophenol. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>(i) HF Higher Boiling Point than HCl</h4>
+        <p>Fluorine is the most electronegative element (EN = 4.0) and has the smallest atomic size. The H-F bond is highly polar, enabling <strong>very strong intermolecular hydrogen bonding</strong> (H-F···H-F). These H-bonds are exceptionally strong for hydrogen bonds.</p>
+        <p>HCl cannot form hydrogen bonds because Cl is larger and less electronegative — only weak van der Waals forces. Therefore, much more energy is needed to separate HF molecules → <strong>higher boiling point</strong> (HF: 19.5°C vs HCl: −85°C).</p>
+        <h4>(ii) p-Nitrophenol More Soluble than o-Nitrophenol</h4>
+        <p>In <strong>o-nitrophenol</strong>, the -OH group forms an <strong>intramolecular H-bond</strong> with the adjacent -NO₂ group. This "self-satisfied" OH cannot form H-bonds with water molecules → <strong>less soluble</strong> in water.</p>
+        <p>In <strong>p-nitrophenol</strong>, no intramolecular H-bond is possible. The free -OH group forms <strong>intermolecular H-bonds with water</strong> → dissolves readily → <strong>more soluble</strong> in water.</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">d</span>
+        <span class="sq-question">Explain the mechanism of Beckmann Rearrangement. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Beckmann Rearrangement</h4>
+        <p>An oxime (derived from a ketone/aldehyde + NH₂OH) undergoes rearrangement in the presence of an acid catalyst (H₂SO₄, PCl₅, BF₃) to give an <strong>amide</strong>.</p>
+        <div class="formula">R-CO-R'  +  NH₂OH  →  R-C(=NOH)-R'  (oxime)
+Oxime  +  H⁺  →  Amide (R-CO-NHR' or R'-CO-NHR)</div>
+        <h4>Mechanism</h4>
+        <ol>
+          <li><strong>Protonation:</strong> The -OH of the oxime is protonated by acid → -OH₂⁺ (good leaving group)</li>
+          <li><strong>Migration (anti-periplanar):</strong> The group <em>anti</em> to the leaving group migrates to nitrogen simultaneously as -OH₂⁺ leaves → nitrilium ion (R-C≡N⁺-R')</li>
+          <li><strong>Nucleophilic addition of water:</strong> Water attacks the electrophilic carbon of nitrilium → tetrahedral intermediate</li>
+          <li><strong>Proton transfer:</strong> Gives the final <strong>amide product</strong></li>
+        </ol>
+        <div class="highlight-box">Key: Rearrangement is stereospecific — the group anti to the leaving -OH migrates (anti migration). This confirms the concerted nature of the step.</div>
+        <p><strong>Industrial application:</strong> Cyclohexanone oxime → Beckmann rearrangement → caprolactam → Nylon-6</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">e</span>
+        <span class="sq-question">Write a short note on acid rain and its harmful effects. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 1, Q1(g) for complete answer. <strong>Summary:</strong></p>
+        <p>Acid rain (pH &lt; 5.6) forms when SO₂ and NOₓ from fossil fuel combustion react with atmospheric water to form H₂SO₄ and HNO₃. Effects include: aquatic ecosystem damage (acidification of lakes), soil degradation, forest dieback, corrosion of buildings, and human health problems (respiratory issues, heavy metal contamination of drinking water).</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">f</span>
+        <span class="sq-question">Explain the principle of Lime-Soda process. Give the chemical reactions taking place during the softening of water with this process. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Lime-Soda Process (Chemical Precipitation)</h4>
+        <p><strong>Principle:</strong> Ca(OH)₂ (lime) and Na₂CO₃ (soda ash) are added to hard water to convert soluble Ca²⁺ and Mg²⁺ salts into insoluble precipitates which are then filtered off.</p>
+        <h4>Chemical Reactions</h4>
+        <p><strong>Temporary Hardness (bicarbonates):</strong></p>
+        <div class="formula">Ca(HCO₃)₂  +  Ca(OH)₂  →  2CaCO₃↓  +  2H₂O
+Mg(HCO₃)₂  +  2Ca(OH)₂  →  2CaCO₃↓  +  Mg(OH)₂↓  +  2H₂O</div>
+        <p><strong>Permanent Hardness (sulfates/chlorides):</strong></p>
+        <div class="formula">CaSO₄  +  Na₂CO₃  →  CaCO₃↓  +  Na₂SO₄
+MgSO₄  +  Ca(OH)₂  →  Mg(OH)₂↓  +  CaSO₄
+CaSO₄ (from above)  +  Na₂CO₃  →  CaCO₃↓  +  Na₂SO₄
+MgCl₂  +  Ca(OH)₂  →  Mg(OH)₂↓  +  CaCl₂
+CaCl₂  +  Na₂CO₃  →  CaCO₃↓  +  2NaCl</div>
+        <div class="highlight-box">Cold lime-soda gives pH ~9.5 (residual hardness ~50 ppm). Hot lime-soda (80-90°C) gives better results with less reagent and residual hardness ~15-25 ppm. Faster settling of precipitate.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">g</span>
+        <span class="sq-question">Write a short note on the main impurities present in water and their effects. <span class="marks-tag">2M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 2, Q1(f) for complete detailed table of impurities and effects. The major categories are: dissolved salts (hardness-causing), dissolved gases (CO₂, H₂S), microorganisms (bacteria, viruses), heavy metals (Pb, Hg, As), organic pollutants (pesticides), and suspended particles — each with specific environmental and health consequences.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q2</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain the principle of UV-Visible spectroscopy. Describe various applications of this technique. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Principle of UV-Visible Spectroscopy</h4>
+        <p>UV-Visible spectroscopy studies the absorption of UV (200–400 nm) and visible (400–800 nm) radiation by molecules. When a photon of appropriate energy strikes a molecule, an <strong>electron is promoted from a lower energy molecular orbital to a higher energy molecular orbital</strong> (electronic transition).</p>
+        <div class="formula">E = hν = hc/λ
+The energy absorbed corresponds to the energy gap ΔE between orbitals.
+ΔE = E_upper − E_lower</div>
+        <p>The wavelength at which maximum absorption occurs (λ_max) is characteristic of the molecule's structure and chromophore. The instrument measures <strong>absorbance (A)</strong> vs wavelength, producing an absorption spectrum.</p>
+        <h4>Instrumentation (brief)</h4>
+        <p>Light source → Monochromator → Sample cell → Detector → Recorder. Double-beam instruments compare sample and reference simultaneously.</p>
+        <h4>Applications</h4>
+        <ul>
+          <li><strong>Quantitative analysis:</strong> Using Beer-Lambert law (A = εcl) to determine concentration of analyte</li>
+          <li><strong>Identification:</strong> λ_max values identify chromophores and functional groups</li>
+          <li><strong>Purity determination:</strong> Ratio of absorbances at different wavelengths</li>
+          <li><strong>Kinetic studies:</strong> Monitor reaction rates by absorbance change vs time</li>
+          <li><strong>Pharmaceutical:</strong> Drug assay, stability testing, dissolution studies</li>
+          <li><strong>Biochemistry:</strong> Protein (280 nm), DNA/RNA (260 nm) quantification</li>
+          <li><strong>Environmental:</strong> Heavy metals via colorimetric methods, pesticide detection</li>
+          <li><strong>Food analysis:</strong> Color, vitamins, preservatives analysis</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Describe various types of vibrations taking place in a molecule. Draw the fundamental modes of vibrations for H₂O molecule. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Types of Molecular Vibrations</h4>
+        <p>Molecular vibrations can be classified into two main categories:</p>
+        <h4>A. Stretching Vibrations (change in bond length)</h4>
+        <ul>
+          <li><strong>Symmetric Stretch:</strong> Both bonds stretch and compress simultaneously and symmetrically. Central atom remains stationary. Example: In H₂O, both O-H bonds stretch outward together.</li>
+          <li><strong>Asymmetric Stretch:</strong> One bond stretches while the other compresses. Dipole moment changes. Higher frequency than symmetric.</li>
+        </ul>
+        <h4>B. Bending Vibrations (change in bond angle)</h4>
+        <ul>
+          <li><strong>Scissoring (in-plane):</strong> Two atoms move toward and away from each other — like scissors closing</li>
+          <li><strong>Rocking (in-plane):</strong> Both atoms move in the same direction within the plane</li>
+          <li><strong>Wagging (out-of-plane):</strong> Both atoms move simultaneously out of the plane on the same side</li>
+          <li><strong>Twisting (out-of-plane):</strong> Atoms move out of plane on opposite sides</li>
+        </ul>
+        <h4>Fundamental Modes of H₂O (nonlinear, 3N−6 = 3 modes)</h4>
+        <div class="table-wrap"><table>
+          <tr><th>Mode</th><th>Type</th><th>Wavenumber</th><th>IR Active?</th></tr>
+          <tr><td>ν₁ — Symmetric O-H stretch</td><td>Symmetric stretch</td><td>3657 cm⁻¹</td><td>Yes (Δμ ≠ 0 for bent molecule)</td></tr>
+          <tr><td>ν₂ — H-O-H bending (scissoring)</td><td>In-plane bending</td><td>1595 cm⁻¹</td><td>Yes</td></tr>
+          <tr><td>ν₃ — Asymmetric O-H stretch</td><td>Asymmetric stretch</td><td>3756 cm⁻¹</td><td>Yes</td></tr>
+        </table></div>
+        <div class="highlight-box">All three modes of H₂O are IR active because the molecule is bent (C₂ᵥ symmetry) — every vibration changes the dipole moment.</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Explain the following terms (Any five): Triplet state, Intersystem crossing, Absorbance, Shielding and De-shielding, Chemical Shift, Internal Conversion, Vibrational Relaxation. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>1. Triplet State</h4>
+        <p>An electronic excited state in which two electrons have <strong>parallel spins</strong> (spin multiplicity = 2S+1 = 3, hence "triplet"). The triplet state is lower in energy than the corresponding singlet excited state (Hund's rule). Has longer lifetime than singlet excited state. Important in phosphorescence.</p>
+        <h4>2. Intersystem Crossing (ISC)</h4>
+        <p>Radiationless transition between states of <strong>different spin multiplicity</strong> — from singlet excited state (S₁) to triplet excited state (T₁). Requires spin-orbit coupling. ISC enables phosphorescence; after ISC, T₁ → S₀ emission = phosphorescence.</p>
+        <h4>3. Absorbance</h4>
+        <p>A = log(I₀/I). Dimensionless measure of light absorbed by a sample. Directly proportional to concentration and path length (Beer-Lambert law).</p>
+        <h4>4. Shielding and De-shielding (NMR)</h4>
+        <p><strong>Shielding:</strong> Electron cloud around a proton opposes the external magnetic field, reducing the effective field felt by the nucleus → nucleus resonates at <strong>lower frequency</strong> (upfield, lower δ). Example: TMS (tetramethylsilane) protons are highly shielded (δ = 0).</p>
+        <p><strong>De-shielding:</strong> Electron-withdrawing groups reduce electron density around proton → nucleus feels stronger effective field → resonates at <strong>higher frequency</strong> (downfield, higher δ). Example: CHCl₃ proton at δ = 7.3 ppm (Cl withdraws electrons).</p>
+        <h4>5. Chemical Shift (δ)</h4>
+        <p>The difference in resonance frequency of a proton relative to TMS standard, expressed in parts per million (ppm):</p>
+        <div class="formula">δ = [(ν_sample − ν_TMS) / ν_spectrometer] × 10⁶  ppm</div>
+        <p>δ is independent of spectrometer frequency, enabling comparison between instruments.</p>
+        <h4>6. Vibrational Relaxation</h4>
+        <p>Rapid, radiationless loss of vibrational energy (within 10⁻¹² s) as a molecule relaxes from higher vibrational levels to the lowest vibrational level of an electronic excited state. Energy is lost as heat to solvent. Always precedes fluorescence emission.</p>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q3</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 3</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Predict the number of signals in ¹HNMR spectrum for: (i) CH₃-CH₂-CH₂-CH₃, (ii) CH₃-CH₂-COO-CH₃, (iii) CH₂=CHCl, (iv) H₃C-C₆H₄-CH₃, (v) H₃C-CH(OH)-CH₃ <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <div class="table-wrap"><table>
+          <tr><th>#</th><th>Compound</th><th>Distinct H environments</th><th>Signals</th></tr>
+          <tr><td>(i)</td><td>CH₃CH₂CH₂CH₃ (n-butane)</td><td>Two equivalent CH₃ groups; two equivalent CH₂ groups</td><td><strong>2</strong></td></tr>
+          <tr><td>(ii)</td><td>CH₃-CH₂-COO-CH₃ (methyl propanoate)</td><td>CH₃ of ethyl; CH₂; OCH₃</td><td><strong>3</strong></td></tr>
+          <tr><td>(iii)</td><td>CH₂=CHCl (vinyl chloride)</td><td>=CH-Cl (1H); =CH₂ has two non-equiv H (Ha cis to Cl, Hb trans to Cl)</td><td><strong>3</strong></td></tr>
+          <tr><td>(iv)</td><td>H₃C-C₆H₄-CH₃ (p-xylene)</td><td>Two equivalent CH₃ groups; all 4 aromatic H equivalent (two sets but equivalent pairs)</td><td><strong>2</strong></td></tr>
+          <tr><td>(v)</td><td>H₃C-CH(OH)-CH₃ (isopropanol)</td><td>Two equivalent CH₃ (6H); CH (1H); OH (1H)</td><td><strong>3</strong></td></tr>
+        </table></div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">What are biodegradable polymers? Give the synthesis of any two biodegradable polymers. OR Write a short note on the problems posed by the use of non-biodegradable polymers. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <h4>Biodegradable Polymers</h4>
+        <p>Polymers that can be broken down by microorganisms (bacteria, fungi) or naturally in the environment into CO₂, H₂O, and biomass within a reasonable time period are called <strong>biodegradable polymers</strong>. They are mostly derived from renewable resources.</p>
+        <h4>Synthesis of Biodegradable Polymers</h4>
+        <p><strong>1. PHBV — Poly(3-hydroxybutyrate-co-3-hydroxyvalerate)</strong></p>
+        <div class="formula">Produced by bacterial fermentation of glucose/propionic acid
+by Cupriavidus necator bacteria.
+Monomer: 3-Hydroxybutyrate + 3-Hydroxyvalerate (copolymer)
+→ −[O-CH(CH₃)-CH₂-CO]ₓ−[O-CH(C₂H₅)-CH₂-CO]ᵧ−
+(Natural polyester — biodegrades in ~weeks to months)</div>
+        <p><strong>2. PLA — Polylactic Acid (Polylactide)</strong></p>
+        <div class="formula">Step 1: Glucose → fermentation → Lactic acid (CH₃-CH(OH)-COOH)
+Step 2: Lactic acid → Lactide (cyclic dimer) via catalytic cyclization
+Step 3: Ring-opening polymerization of lactide:
+n (Lactide) → PLA: −[O-CH(CH₃)-CO]ₙ−
+Catalyst: Sn(Oct)₂ (tin octoate)
+Used for: Food packaging, surgical sutures, drug delivery</div>
+        <h4>Problems of Non-Biodegradable Polymers</h4>
+        <ul>
+          <li><strong>Persistence:</strong> PE/PP persist for 100–1000 years in landfills and oceans</li>
+          <li><strong>Microplastics:</strong> Fragment into particles &lt;5mm — enter food chains, found in marine organisms, human blood</li>
+          <li><strong>Wildlife harm:</strong> Animals ingest plastic bags (mistaking for food), entanglement</li>
+          <li><strong>Soil degradation:</strong> Plastic in soil inhibits water movement and microbial activity</li>
+          <li><strong>Ocean pollution:</strong> 8 million tons of plastic enter oceans annually — "Great Pacific Garbage Patch"</li>
+          <li><strong>Toxic leachates:</strong> Additives (plasticizers, flame retardants) leach into soil and groundwater</li>
+          <li><strong>Resource waste:</strong> Petroleum-derived; non-renewable feedstock</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q4</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">Explain the 12 principles of green chemistry and their importance in modern chemical practices. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p><em>Full 12 principles listed in Paper 1, Q4(b). Key importance:</em></p>
+        <p>The 12 principles provide a comprehensive framework for chemists to design cleaner reactions, minimize waste, reduce energy consumption, use safer reagents/solvents, and create degradable products. They underpin sustainable development in the chemical industry by shifting focus from end-of-pipe pollution control to pollution prevention by design.</p>
+        <div class="highlight-box">Mnemonic for 12 principles: <strong>P</strong>revention, <strong>A</strong>tom economy, <strong>L</strong>ess hazardous, <strong>S</strong>afer chemicals, <strong>S</strong>olvents, <strong>E</strong>nergy, <strong>R</strong>enewables, <strong>R</strong>educe derivatives, <strong>C</strong>atalysis, <strong>D</strong>egraded, <strong>R</strong>eal-time analysis, <strong>I</strong>nherently safer. (PALSSERCDRRI)</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Explain the importance of green solvents in chemical reactions. How do they contribute to eco-friendly chemical processes? Give two examples of green solvents and reactions. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 2, Q5(a) for complete answer on green solvents.</p>
+        <h4>Key Summary</h4>
+        <p>Green solvents (water, scCO₂, ionic liquids, PEG, bio-solvents) replace toxic organic solvents to reduce VOC emissions, biodegradability concerns, and safety hazards. Examples: Diels-Alder in water (rate enhancement via hydrophobic effect), Pd-coupling in ionic liquids (catalyst recyclability).</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Compare traditional chemical synthesis pathways with green synthesis pathways. Highlight differences in efficiency, waste production, and environmental impact with two industrial examples. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 2, Q4(a) for complete comparison table and industrial examples (Ibuprofen synthesis and Adipic acid production).</p>
+        <div class="highlight-box">Key concept: Atom Economy = (MW of desired product / MW of all reactants) × 100%. Green synthesis maximizes atom economy and minimizes waste by design, not by remediation.</div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="question-group">
+    <div class="q-group-header">
+      <span class="q-num">Q5</span>
+      <span class="q-title">Attempt any Two parts of the following</span>
+      <span class="q-unit">Unit 4</span>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">a</span>
+        <span class="sq-question">What is microwave heating in green chemistry? Explain its advantages over conventional heating methods. Give two examples of reactions facilitated by microwave heating. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 1, Q5(a) for complete detailed answer on microwave heating, including mechanism, advantages table, and two reaction examples.</p>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">b</span>
+        <span class="sq-question">Illustrate the use of ultrasound technique in green chemistry. How does it improve reaction efficiency? Give two examples of reactions facilitated by ultrasound. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 1, Q5(b) for complete answer on ultrasound/sonochemistry.</p>
+        <div class="highlight-box">Key: Acoustic cavitation generates extreme local conditions (5000 K, 1000 atm) that activate reactions. Benefits: ambient temperature operation, enhanced mass transfer, surface activation of metals, faster rates (10–1000×).</div>
+      </div></div>
+    </div>
+
+    <div class="sub-question">
+      <div class="sq-header" onclick="toggle(this)">
+        <span class="sq-label">c</span>
+        <span class="sq-question">Discuss the role of green reagents in sustainable chemical processes. Provide two examples of commonly used green reagents. <span class="marks-tag">5M</span></span>
+        <span class="sq-toggle">▶</span>
+      </div>
+      <div class="sq-answer"><div class="answer-box">
+        <p>See Paper 1, Q5(c) and Paper 2, Q5(b) for complete answers on green reagents.</p>
+        <div class="highlight-box"><strong>Top green reagents to remember:</strong><br>
+        • H₂O₂ (oxidation, by-product = H₂O)<br>
+        • O₂/air (aerobic oxidation)<br>
+        • Dimethyl carbonate (replaces phosgene)<br>
+        • NaBH₄ (mild, selective reduction)<br>
+        • Enzymes/biocatalysts (asymmetric synthesis)<br>
+        • Fe, Zn nano-catalysts (coupling reactions)</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  BSM-140/BSM-190 — Environmental Science &amp; Green Chemistry &nbsp;|&nbsp; B.Tech Year I &nbsp;|&nbsp; All Solutions Compiled
+</footer>
+
+<script>
+function showPaper(idx) {
+  document.querySelectorAll('.paper-section').forEach((s, i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(header) {
+  const sub = header.parentElement;
+  sub.classList.toggle('open');
+}
+
+// Open first question of each paper by default
+document.querySelectorAll('.paper-section').forEach(section => {
+  const first = section.querySelector('.sub-question');
+  if (first) first.classList.add('open');
+});
+</script>
+</body>
+</html>
